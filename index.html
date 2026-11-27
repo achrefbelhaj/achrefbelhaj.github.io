@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Achref Belhadj</title>
+<meta name="description" content="Portfolio d'Achref Belhadj, étudiant en informatique à l'ISI Ariana, à la recherche d'un stage PFE Full Stack / IA appliquée.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow reading column; the hero pairs the pitch with a live-looking API response, projects as a dense list rather than a card grid */
+:root{
+  --bg:#F5F6F8; --surface:#FFFFFF; --ink:#141821; --muted:#5B6372; --line:#DDE1E8;
+  --accent:#2346D6; --accent-soft:#E6EBFC; --code-bg:#10141C; --code-ink:#D7DEEA; --code-key:#8FA6FF; --code-str:#9FD8B4; --code-dim:#6B7487;
+  --ok:#1E8A52;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1015; --surface:#151A22; --ink:#E9EDF4; --muted:#98A1B2; --line:#262D39;
+  --accent:#8099FF; --accent-soft:#1A2240; --code-bg:#080A0E; --code-ink:#D7DEEA; --code-key:#8FA6FF; --code-str:#9FD8B4; --code-dim:#5E6779;
+  --ok:#4CC488; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0D1015; --surface:#151A22; --ink:#E9EDF4; --muted:#98A1B2; --line:#262D39;
+  --accent:#8099FF; --accent-soft:#1A2240; --code-bg:#080A0E; --code-ink:#D7DEEA; --code-key:#8FA6FF; --code-str:#9FD8B4; --code-dim:#5E6779;
+  --ok:#4CC488; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto}
+
+/* nav */
+header.top{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.mark{font-family:var(--f-mono);font-size:14px;color:var(--ink);text-decoration:none;font-weight:500}
+.mark span{color:var(--accent)}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding-block:72px 64px}
+.hero > *{min-width:0}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);padding:5px 12px;border-radius:999px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:block;box-shadow:0 0 0 3px color-mix(in srgb, var(--ok) 20%, transparent)}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2.6rem, 6vw, 4.2rem);line-height:1.02;letter-spacing:-0.02em;margin:20px 0 16px;text-wrap:balance}
+.lede{font-size:1.125rem;color:var(--muted);max-width:34em;margin:0 0 28px}
+.lede strong{color:var(--ink);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 15px var(--f-body);padding:10px 18px;border-radius:8px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface);cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#0D1015}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0D1015}}
+.btn.primary:hover{filter:brightness(1.08)}
+
+.term{background:var(--code-bg);color:var(--code-ink);border-radius:12px;font-family:var(--f-mono);font-size:13px;line-height:1.7;overflow:hidden;box-shadow:0 20px 40px -24px rgba(16,20,28,.5)}
+.term-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #1F2633;color:var(--code-dim);font-size:12px}
+.term-bar b{font-weight:500;color:var(--code-str)}
+.term pre{margin:0;padding:16px 18px;overflow-x:auto;white-space:pre}
+.k{color:var(--code-key)} .s{color:var(--code-str)} .d{color:var(--code-dim)}
+
+/* sections */
+section.block{padding-block:56px;border-top:1px solid var(--line)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(1.7rem, 3.5vw, 2.3rem);letter-spacing:-0.01em;line-height:1.15;margin:0 0 32px;text-wrap:balance}
+
+/* projects */
+.projects{display:flex;flex-direction:column}
+.proj{display:grid;grid-template-columns:200px 1fr;gap:28px;padding-block:28px;border-top:1px solid var(--line)}
+.proj:first-child{border-top:0;padding-top:0}
+.proj > *{min-width:0}
+.proj-meta{font-family:var(--f-mono);font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.proj-meta .year{color:var(--ink);font-weight:500}
+.tag{display:inline-block;width:fit-content;font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.proj h3{font-family:var(--f-display);font-weight:700;font-size:1.45rem;margin:0 0 4px;line-height:1.2}
+.proj h3 a{color:var(--ink);text-decoration:none}
+.proj h3 a:hover{color:var(--accent)}
+.proj .sub{color:var(--muted);margin:0 0 12px}
+.proj ul{margin:0 0 14px;padding-left:18px;max-width:62ch}
+.proj li{margin-bottom:4px}
+.stack{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.stack li{font-family:var(--f-mono);font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:6px;color:var(--muted);background:var(--surface);margin:0}
+.repo{font-family:var(--f-mono);font-size:13px;display:inline-block;margin-top:12px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));gap:28px 36px}
+.skills h3{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.skills p{margin:0}
+
+/* timeline */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.cols > *{min-width:0}
+.cols h3{font-family:var(--f-display);font-size:1.15rem;margin:0 0 16px}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.tl li{display:grid;grid-template-columns:96px 1fr;gap:14px}
+.tl time{font-family:var(--f-mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+.tl b{display:block;font-weight:600}
+.tl span{color:var(--muted);font-size:15px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+.contact > *{min-width:0}
+.contact p.big{font-size:1.15rem;color:var(--muted);margin:0;max-width:36em}
+.links{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.links li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.links li:first-child{border-top:0}
+.links .lbl{font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.links .val{font-weight:500;word-break:break-all;user-select:all}
+.copy{font:500 13px var(--f-body);border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer}
+.copy:hover{border-color:var(--ink)}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:13px;font-family:var(--f-mono)}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;gap:36px;padding-block:48px}
+  .proj{grid-template-columns:1fr;gap:10px}
+  .proj-meta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px}
+  .cols,.contact{grid-template-columns:1fr;gap:36px}
+  nav ul{gap:14px}
+}
+@media (max-width:520px){ nav{display:none} }
+@media (prefers-reduced-motion:no-preference){
+  .term{animation:rise .6s ease-out both}
+  @keyframes rise{from{transform:translateY(8px)}to{transform:none}}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">achref<span>.</span>belhadj</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div>
+      <span class="status"><i></i>Disponible pour un stage PFE à partir de janvier</span>
+      <h1>Achref Belhadj</h1>
+      <p class="lede">Étudiant en 3ᵉ année de <strong>Sciences de l'Informatique</strong> à l'ISI Ariana. Je construis des applications web complètes avec <strong>Spring Boot, React et Next.js</strong>, et j'y intègre l'IA : LLM, RAG et API comme Gemini.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projets">Voir mes projets</a>
+        <a class="btn" href="https://github.com/achrefbelhaj" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/achref-belhadj/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="term" aria-label="Exemple de réponse d'API présentant le profil">
+      <div class="term-bar"><span>GET /api/profile</span><span>·</span><b>200 OK</b></div>
+<pre><span class="d">{</span>
+  <span class="k">"nom"</span>: <span class="s">"Achref Belhadj"</span>,
+  <span class="k">"ecole"</span>: <span class="s">"ISI Ariana · Université Tunis El Manar"</span>,
+  <span class="k">"niveau"</span>: <span class="s">"Licence 3 (2024 – 2027)"</span>,
+  <span class="k">"recherche"</span>: <span class="s">"Stage PFE · Full Stack / IA appliquée"</span>,
+  <span class="k">"backend"</span>: [<span class="s">"Java"</span>, <span class="s">"Spring Boot"</span>, <span class="s">"JWT"</span>],
+  <span class="k">"frontend"</span>: [<span class="s">"React"</span>, <span class="s">"Next.js"</span>, <span class="s">"Tailwind"</span>],
+  <span class="k">"ia"</span>: [<span class="s">"RAG"</span>, <span class="s">"LLM"</span>, <span class="s">"Gemini API"</span>],
+  <span class="k">"ville"</span>: <span class="s">"Tunis"</span>
+<span class="d">}</span></pre>
+    </div>
+  </section>
+
+  <section class="block" id="projets">
+    <p class="eyebrow">Projets</p>
+    <h2>Ce que j'ai construit</h2>
+    <div class="projects">
+
+      <article class="proj">
+        <div class="proj-meta"><span class="year">2026</span><span class="tag">Full Stack · IA</span><span>Projet en binôme</span></div>
+        <div>
+          <h3><a href="https://github.com/achrefbelhaj/smartnotes" target="_blank" rel="noopener">SmartNotes</a></h3>
+          <p class="sub">Application de prise de notes avec résumé automatique par IA.</p>
+          <ul>
+            <li>API REST Spring Boot et interface React / Tailwind CSS.</li>
+            <li>Authentification et autorisation avec JWT et Spring Security : mots de passe hachés avec BCrypt, chaque utilisateur ne voit que ses propres notes.</li>
+            <li>Bouton « Résumer » qui appelle l'API Google Gemini depuis le serveur, sans exposer la clé au navigateur.</li>
+          </ul>
+          <ul class="stack"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JWT</li><li>MySQL</li><li>React</li><li>Tailwind CSS</li><li>Gemini API</li></ul>
+          <a class="repo" href="https://github.com/achrefbelhaj/smartnotes" target="_blank" rel="noopener">github.com/achrefbelhaj/smartnotes →</a>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-meta"><span class="year">2026</span><span class="tag">IA · RAG</span></div>
+        <div>
+          <h3><a href="https://github.com/achrefbelhaj/rag-tounsy-assistant" target="_blank" rel="noopener">Assistant Tounsy</a></h3>
+          <p class="sub">Assistant de questions-réponses sur Tunis, qui répond uniquement à partir de documents et cite ses sources.</p>
+          <ul>
+            <li>Lecture de fichiers TXT, Markdown, Word et PDF, découpage par paragraphes et recherche vectorielle avec ChromaDB.</li>
+            <li>Citation de la source (fichier, section, page) et refus de répondre quand l'information n'est pas dans les documents.</li>
+            <li>LLM Qwen2.5 exécuté en local, interface de chat Gradio et tests automatisés avec pytest.</li>
+          </ul>
+          <ul class="stack"><li>Python</li><li>ChromaDB</li><li>Sentence-Transformers</li><li>Hugging Face</li><li>Gradio</li><li>pytest</li></ul>
+          <a class="repo" href="https://github.com/achrefbelhaj/rag-tounsy-assistant" target="_blank" rel="noopener">github.com/achrefbelhaj/rag-tounsy-assistant →</a>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-meta"><span class="year">2026</span><span class="tag">Front-end</span><span>Dépôt privé</span></div>
+        <div>
+          <h3>PayrollPro</h3>
+          <p class="sub">Interface de gestion des employés et de la paie.</p>
+          <ul>
+            <li>Gestion des employés, suivi de la paie et tableaux de bord avec graphiques.</li>
+          </ul>
+          <ul class="stack"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>shadcn/ui</li><li>Recharts</li></ul>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-meta"><span class="year">2025</span><span class="tag">Desktop</span></div>
+        <div>
+          <h3><a href="https://github.com/achrefbelhaj/cabinet_medical_gestion" target="_blank" rel="noopener">Cabinet médical</a></h3>
+          <p class="sub">Application desktop pour la gestion quotidienne d'un cabinet médical.</p>
+          <ul>
+            <li>Conception orientée objet et gestion des patients, rendez-vous et dossiers médicaux.</li>
+            <li>Interfaces JavaFX conçues avec Scene Builder et persistance MySQL via JDBC.</li>
+          </ul>
+          <ul class="stack"><li>Java</li><li>JavaFX</li><li>Scene Builder</li><li>MySQL</li><li>JDBC</li><li>Maven</li></ul>
+          <a class="repo" href="https://github.com/achrefbelhaj/cabinet_medical_gestion" target="_blank" rel="noopener">github.com/achrefbelhaj/cabinet_medical_gestion →</a>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-meta"><span class="year">2025</span><span class="tag">Web</span></div>
+        <div>
+          <h3><a href="https://github.com/achrefbelhaj/SapientiaAcademy" target="_blank" rel="noopener">SapientiaAcademy</a></h3>
+          <p class="sub">Plateforme éducative pour les élèves de Bac Maths.</p>
+          <ul>
+            <li>Analyse des besoins, modélisation des données et développement complet.</li>
+            <li>Espace administrateur (contenus, utilisateurs, logs) et espace étudiant (cours, exercices), avec gestion des rôles.</li>
+          </ul>
+          <ul class="stack"><li>PHP</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>MySQL</li></ul>
+          <a class="repo" href="https://github.com/achrefbelhaj/SapientiaAcademy" target="_blank" rel="noopener">github.com/achrefbelhaj/SapientiaAcademy →</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="block" id="competences">
+    <p class="eyebrow">Compétences</p>
+    <h2>Mes outils au quotidien</h2>
+    <div class="skills">
+      <div><h3>Langages</h3><p>Java, Python, JavaScript, TypeScript, PHP, SQL, C, HTML, CSS</p></div>
+      <div><h3>Backend</h3><p>Spring Boot, Spring Security, JWT, Spring Data JPA, JDBC, API REST, PHP</p></div>
+      <div><h3>Frontend</h3><p>React, Next.js, Tailwind CSS, shadcn/ui, JavaFX</p></div>
+      <div><h3>Bases de données</h3><p>MySQL, Oracle (administration), MongoDB</p></div>
+      <div><h3>Intelligence artificielle</h3><p>RAG, LLM, ChromaDB, Hugging Face, API Gemini, n8n</p></div>
+      <div><h3>Tests et méthodes</h3><p>JUnit 5, TDD, Cucumber, conception orientée objet, UML, BPMN</p></div>
+      <div><h3>Outils</h3><p>Git, GitHub, Docker, Postman, IntelliJ IDEA, VS Code, WebStorm, XAMPP</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="parcours">
+    <p class="eyebrow">Parcours</p>
+    <h2>Formation et certifications</h2>
+    <div class="cols">
+      <div>
+        <h3>Formation</h3>
+        <ol class="tl" reversed>
+          <li><time>2024 – 2027</time><div><b>Licence en Sciences de l'Informatique</b><span>Institut Supérieur d'Informatique (ISI Ariana), Université Tunis El Manar</span></div></li>
+          <li><time>2024</time><div><b>Baccalauréat</b><span>Mention Très Bien</span></div></li>
+        </ol>
+      </div>
+      <div>
+        <h3>Certifications</h3>
+        <ul class="tl">
+          <li><time>2026</time><div><b>Generative AI &amp; Workflow Automation Bootcamp</b><span>WeYouth · IA générative, agents IA, automatisation avec n8n</span></div></li>
+          <li><time>2026</time><div><b>CCNA : Enterprise Networking, Security, and Automation</b><span>Cisco Networking Academy</span></div></li>
+          <li><time>2025</time><div><b>Python Essentials 2</b><span>Cisco Networking Academy</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <p class="eyebrow">Contact</p>
+    <h2>Travaillons ensemble</h2>
+    <div class="contact">
+      <p class="big">Je cherche un stage de fin d'études en développement Full Stack ou en IA appliquée, à partir de janvier. Écrivez-moi par e-mail ou sur LinkedIn, je réponds rapidement.</p>
+      <ul class="links">
+        <li><div><div class="lbl">E-mail</div><div class="val" id="email">achrefbelhaj2@gmail.com</div></div><button class="copy" id="copy-email" type="button">Copier</button></li>
+        <li><div><div class="lbl">LinkedIn</div><a class="val" href="https://www.linkedin.com/in/achref-belhadj/" target="_blank" rel="noopener">linkedin.com/in/achref-belhadj</a></div></li>
+        <li><div><div class="lbl">GitHub</div><a class="val" href="https://github.com/achrefbelhaj" target="_blank" rel="noopener">github.com/achrefbelhaj</a></div></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Achref Belhadj · Tunis</div></footer>
+
+<script>
+document.getElementById('copy-email').addEventListener('click', function(){
+  var btn=this, text=document.getElementById('email').textContent.trim();
+  function done(){btn.textContent='Copié';setTimeout(function(){btn.textContent='Copier'},1800)}
+  function fallback(){var r=document.createRange();r.selectNodeContents(document.getElementById('email'));var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Sélectionné'}
+  try{navigator.clipboard.writeText(text).then(done,fallback)}catch(e){fallback()}
+});
+</script>
+
+</body>
+</html>
